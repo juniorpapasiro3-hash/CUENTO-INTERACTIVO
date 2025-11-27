@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cuento Interactivo - La Casa del Espejo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #0b0b0b;
+  color: #eeeeee;
+  padding: 20px;
+}
+.container {
+  max-width: 800px;
+  margin: auto;
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius: 10px;
+}
+.hidden { display:none; }
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 8px;
+  font-size: 15px;
+}
+button.primary { background: #1f6feb; color:white; }
+button.secondary { background: #444; color:white; }
+h1, h2 { margin-top:0; }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>La Casa del Espejo — Cuento Interactivo</h1>
+<p>Haz clic en las opciones para avanzar en la historia.</p>
+
+<!-- INICIO -->
+<div id="inicio">
+  <h2>Inicio</h2>
+  <p>Lía encuentra una casa abandonada en medio del bosque. En la entrada, un viejo espejo parece llamarla.</p>
+
+  <button class="primary" onclick="go('Casa')">Entrar a la casa</button><br>
+  <button class="secondary" onclick="go('Exterior')">Rodear la casa</button>
+</div>
+
+<!-- CASA -->
+<div id="Casa" class="hidden">
+  <h2>Dentro de la casa</h2>
+  <p>Adentro encuentra un reloj antiguo que late como un corazón. Cada tic-tac cambia el color de la habitación.</p>
+  <p>Una voz susurra: <em>"Si lo tocas… recordarás lo que olvidaste."</em></p>
+
+  <button class="primary" onclick="go('TocaReloj')">Tocar el reloj</button><br>
+  <button class="secondary" onclick="go('NoTocaReloj')">No tocarlo</button>
+</div>
+
+<!-- TOCA EL RELOJ -->
+<div id="TocaReloj" class="hidden">
+  <h2>Tocas el reloj</h2>
+  <p>El reloj se ilumina y Lía ve un recuerdo: una sombra seguía a la niña que fue. La sombra sigue ahí... detrás de ella.</p>
+
+  <button class="primary" onclick="go('Claro')">Continuar</button>
+</div>
+
+<!-- NO TOCA EL RELOJ -->
+<div id="NoTocaReloj" class="hidden">
+  <h2>No lo tocas</h2>
+  <p>El reloj se detiene. En la pared aparece la frase: <strong>"NO DEBISTE NEGARTE."</strong> Algo se mueve detrás de ella.</p>
+
+  <button class="primary" onclick="go('Claro')">Continuar</button>
+</div>
+
+<!-- EXTERIOR -->
+<div id="Exterior" class="hidden">
+  <h2>Rodeando la casa</h2>
+  <p>En un árbol hay un espejo roto clavado. Su reflejo parpadea aunque Lía no lo hace.</p>
+
+  <button class="primary" onclick="go('RecogeEspejo')">Recoger el espejo</button><br>
+  <button class="secondary" onclick="go('DejaEspejo')">Dejarlo ahí</button>
+</div>
+
+<!-- RECOGER ESPEJO -->
+<div id="RecogeEspejo" class="hidden">
+  <h2>Recoges el espejo</h2>
+  <p>Una voz surge del cristal: <em>"No soy tú… pero tú sí eres mía."</em> El reflejo sonríe.</p>
+
+  <button class="primary" onclick="go('Claro')">Continuar</button>
+</div>
+
+<!-- DEJAR ESPEJO -->
+<div id="DejaEspejo" class="hidden">
+  <h2>Dejas el espejo</h2>
+  <p>El espejo vibra y se rompe por completo. Una sombra sale corriendo hacia el bosque.</p>
+
+  <button class="primary" onclick="go('Claro')">Continuar</button>
+</div>
+
+<!-- CLARO -->
+<div id="Claro" class="hidden">
+  <h2>El claro del bosque</h2>
+  <p>En el centro, sobre una piedra, está un espejo intacto que refleja la casa. Dentro aparece otra Lía: pálida, ojos negros.</p>
+  <p>La otra Lía dice: <em>"Tú saliste. Yo nunca pude. Cambiemos de lugar."</em></p>
+
+  <button class="primary" onclick="go('Final')">Aceptar / Final</button><br>
+  <button class="secondary" onclick="go('IntentarRomper')">Intentar romper el espejo</button><br>
+  <button class="secondary" onclick="go('Huir')">Huir</button>
+</div>
+
+<!-- INTENTAR ROMPER -->
+<div id="IntentarRomper" class="hidden">
+  <h2>Intentas romper el espejo</h2>
+  <p>Golpeas el espejo con todas tus fuerzas. Cruje, pero la superficie se estira como agua. La otra Lía se ríe.</p>
+  <p><strong>Final Alternativo: "El Reflejo Indestructible"</strong></p>
+
+  <button class="primary" onclick="go('Final')">Continuar</button>
+</div>
+
+<!-- HUIR -->
+<div id="Huir" class="hidden">
+  <h2>Huyes</h2>
+  <p>Correr no sirve: el bosque cambia. Llegas a un claro distinto y el espejo sigue allí, aún más oscuro.</p>
+  <p><strong>Final Alternativo: "La Huida Inútil"</strong></p>
+
+  <button class="primary" onclick="go('Final')">Volver al claro</button>
+</div>
+
+<!-- FINAL -->
+<div id="Final" class="hidden">
+  <h2>Final</h2>
+  <p>La otra Lía sale del espejo libre. La Lía real es arrastrada hacia dentro. La superficie se sella.</p>
+  <p><strong>Fin.</strong></p>
+
+  <button class="primary" onclick="go('inicio')">Reiniciar</button>
+</div>
+
+</div>
+
+<script>
+function go(id){
+  document.querySelectorAll('.container > div').forEach(el => el.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
